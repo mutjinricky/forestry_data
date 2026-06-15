@@ -8,7 +8,8 @@ export const TYPE_LABELS = {
   park: '도시공원',
   street_tree: '가로수길',
   pine_forest: '소나무숲',
-  forest_adjacent: '산림인접지'
+  forest_adjacent: '산림인접지',
+  pest_zone: '산림병해충 발생지'
 }
 
 export const ACTION_TYPES = [

@@ -1,6 +1,6 @@
 // 시연용 샘플 데이터와 ETL이 생성한 실제 공공데이터(/sites_real.json)를 합쳐
 // 단일 SITES 배열을 노출한다. 각 사이트에는 data_source 태그가 붙는다.
-//   - 'real'   : 경기 공공데이터 ETL 산출물 (런타임 fetch로 분리됨)
+//   - 'real'   : 산림 공공데이터 ETL 산출물 (경기 31개 시군 파일럿, 런타임 fetch로 분리됨)
 //   - 'sample' : 시연용 보조 샘플 (코드 인라인)
 //
 // 사이트 데이터는 public/sites_real.json 에 두어 빌드 chunk에서 분리.

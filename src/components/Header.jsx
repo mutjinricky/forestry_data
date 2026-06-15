@@ -38,12 +38,12 @@ export default function Header({
           </div>
           <div>
             <div className="text-lg font-bold tracking-tight text-slate-900">
-              DRYAD 경기 AI 수목관리 대시보드
+              DRYAD 산림 AI 수목관리 대시보드
             </div>
             <div className="flex items-center gap-1.5 text-xs text-slate-500">
-              <span>경기 공공데이터 기반 의사결정 지원 MVP</span>
+              <span>산림 공공데이터·AI 기반 수목관리 의사결정 지원 · 2026 산림 공공데이터·AI 활용 창업경진대회</span>
               <span className="mx-1 text-slate-300">|</span>
-              <SourcePill tone="forest" label={`실제 ${realCount}`} title="ETL이 경기 공공데이터에서 가져온 사이트" />
+              <SourcePill tone="forest" label={`실제 ${realCount}`} title="ETL이 산림 공공데이터에서 가져온 사이트 (경기 31개 시군 1차 파일럿)" />
               {sampleCount > 0 && (
                 <SourcePill tone="slate" label={`샘플 ${sampleCount}`} title="시연용 보조 샘플" />
               )}

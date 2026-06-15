@@ -131,10 +131,10 @@ export default function App() {
         <aside className="col-span-4 flex flex-col overflow-hidden border-r border-slate-200 bg-white">
           <div className="border-b border-slate-200 px-4 py-3">
             <div className="text-xs font-semibold text-slate-700">
-              경기 통합 현황
+              산림 수목관리 통합 현황 <span className="font-normal text-slate-400">· 경기 31개 시군 1차 파일럿</span>
             </div>
             <div className="text-[10px] text-slate-400">
-              샘플 데이터 · 발표 시연용 (실제 운영 시 API 연동)
+              산림 공공데이터 ETL 산출 + 실시간 API 연동 (전국 확산 대상)
             </div>
           </div>
           <div className="px-4 py-3">

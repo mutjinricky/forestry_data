@@ -9,8 +9,14 @@ const FACTOR_RULES = [
     key: 'management_gap_score',
     threshold: 70,
     actions: ['현장점검', '전정'],
-    sentence: (s) =>
-      `${s.city} ${s.name}은(는) 최근 관리이력 후 ${s.risk.last_management_days}일이 경과하여 관리공백이 누적된 상태입니다. 보행로 인접 구간을 우선으로 현장점검과 가지 상태 확인이 필요합니다.`
+    sentence: (s) => {
+      const days = s.risk?.last_management_days
+      const gapPhrase =
+        days != null
+          ? `최근 관리이력 후 ${days}일이 경과하여 관리공백이 누적된 상태`
+          : `최근 관리이력이 확인되지 않아 관리공백이 우려되는 상태`
+      return `${s.city} ${s.name}은(는) ${gapPhrase}입니다. 보행로 인접 구간을 우선으로 현장점검과 가지 상태 확인이 필요합니다.`
+    }
   },
   {
     key: 'fire_risk_score',

@@ -11,6 +11,7 @@ import { TYPE_LABELS } from '../data/sites.js'
 import { recommendActions, formatKRW } from '../lib/recommend.js'
 import { estimateAnnualCarbon, formatCarbon } from '../lib/carbon.js'
 import SiteReport from './SiteReport.jsx'
+import AiDiagnosis from './AiDiagnosis.jsx'
 
 export default function SiteDetail({ site, records, complaints = [], cityComplaints = [], onAddRecord }) {
   const reportRef = useRef(null)
@@ -194,7 +195,7 @@ export default function SiteDetail({ site, records, complaints = [], cityComplai
         </div>
       </Section>
 
-      <Section title="AI 추천 조치" hint="규칙 기반 추론 · 행정 판단 보조용">
+      <Section title="AI 추천 조치" hint="규칙 기반 추론 + Claude 자연어 진단 · 행정 판단 보조용">
         <div className="rounded-lg border border-forest-100 bg-forest-50/60 p-3 text-sm leading-relaxed text-slate-800">
           {rec.summary}
         </div>
@@ -207,6 +208,9 @@ export default function SiteDetail({ site, records, complaints = [], cityComplai
         <div className="mt-2 text-[11px] text-slate-500">
           예상 비용 합계 · {formatKRW(rec.estimated_cost_krw)}
         </div>
+
+        <AiDiagnosis site={site} rec={rec} complaints={complaints} />
+
         <div className="mt-2 text-[10px] leading-relaxed text-slate-400">
           본 추천은 공공데이터 기반 위험도 추정값이며, 수목 질병의 확정 진단이
           아닙니다. 실제 조치 전 나무의사·현장 담당자 확인이 필요합니다.
@@ -452,6 +456,24 @@ function SourceLegend({ code }) {
 // 사이트별 추가 메타데이터 표시 (경기기후플랫폼·SDR·도시숲표준지·VWorld PNU·집계 정보)
 function ExtendedDataSection({ site }) {
   const items = []
+  // 산림빅데이터거래소 — 산림병해충 발생현황
+  if (site._pest_type) {
+    items.push({
+      label: '병해충 유형',
+      value: site._pest_type,
+      source: '산림빅데이터거래소',
+      hint: '식생·피해이력 점수에 반영',
+      danger: true
+    })
+  }
+  if (site._pest_damage_count != null) {
+    items.push({
+      label: '피해(고사)목 수',
+      value: site._pest_damage_count.toLocaleString() + '본',
+      source: '산림빅데이터거래소',
+      danger: true
+    })
+  }
   // 경기기후플랫폼
   if (site._tree_canopy_cvg != null) {
     items.push({

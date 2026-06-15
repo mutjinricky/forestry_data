@@ -75,7 +75,7 @@ const SiteReport = forwardRef(function SiteReport(
           </div>
           <div>
             <div style={{ fontSize: '11px', color: '#6b7280' }}>
-              DRYAD 경기 AI 수목관리 의사결정 시스템
+              DRYAD 산림 AI 수목관리 의사결정 시스템
             </div>
             <div style={{ fontSize: '18px', fontWeight: 700, marginTop: '2px' }}>
               수목관리 위험도 보고서
@@ -342,10 +342,10 @@ const SiteReport = forwardRef(function SiteReport(
           <strong>데이터 출처</strong>: 산림청 산불위험예보 API · 기상청 단기예보 API · 농진청 토양도 V2 · 산림청 산불피해대장 (예년 2016~2025) · 경기기후플랫폼 WFS (산사태·홍수·수관·탄소·공원·식생·녹지) · VWorld 정밀 PNU · {site.source_dataset || '경기 표준데이터셋'}
         </div>
         <div style={{ marginTop: '4px' }}>
-          <strong>산식 명세</strong>: SCORING.md · 기획서 9.1 6요인 가중평균 + SDR(과밀) + 도시숲표준지 등급 + 민원 가산점 · 경기 데이터 분포 기반 등급 임계값 55/50/45
+          <strong>산식 명세</strong>: SCORING.md · 기획서 9.1 6요인 가중평균 + SDR(과밀) + 도시숲표준지 등급 + 민원 가산점 · 등급 임계값 80/60/40 (기획서 9.2)
         </div>
         <div style={{ marginTop: '4px' }}>
-          DRYAD MVP · 경기 공공데이터·AI 활용 MVP
+          DRYAD · 2026 산림 공공데이터·AI 활용 창업경진대회 출품작 (제품 및 서비스 개발 부문) · 경기 31개 시군 1차 파일럿
         </div>
       </div>
     </div>

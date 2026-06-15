@@ -5,6 +5,7 @@ const SCHEMA_LABEL = {
   pine_forest: '소나무숲 표준',
   street_tree: '가로수길 표준',
   park: '도시공원 표준',
+  pest_outbreak: '산림병해충 발생현황 (산림빅데이터거래소)',
   unknown: '인식 실패'
 }
 
@@ -114,7 +115,8 @@ export default function CsvUpload({ onClose, onIngested }) {
             지원 표준데이터: <br />
             ① 산림청 100대 소나무숲 (시군/읍면/리/번지/대상면적/주요명칭)<br />
             ② 경기도 가로수길정보표준데이터 (가로수길명/시군구/위도/경도 등)<br />
-            ③ 전국도시공원정보표준데이터 (공원명/소재지/공원유형 등)
+            ③ 전국도시공원정보표준데이터 (공원명/소재지/공원유형 등)<br />
+            ④ 산림빅데이터거래소 산림병해충 발생현황 (재선충/병해충/고사목 + 시군·위경도)
           </div>
 
           <div className="rounded-md border border-forest-200 bg-forest-50/40 px-3 py-2 text-[11px] text-slate-700">
